@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Orders - AppForge</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F5F7FA;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "text-secondary": "#8E8E93",
+                      "inverse-primary": "#bdc2ff",
+                      "on-error": "#ffffff",
+                      "surface-container-low": "#f5f2fb",
+                      "on-background": "#1b1b21",
+                      "surface-container-high": "#eae7ef",
+                      "on-tertiary": "#ffffff",
+                      "on-surface": "#1b1b21",
+                      "secondary-fixed-dim": "#b0c6ff",
+                      "tertiary-fixed": "#ffdbd0",
+                      "background-main": "#F5F7FA",
+                      "tertiary-container": "#5c1800",
+                      "on-secondary-fixed": "#001945",
+                      "on-tertiary-container": "#e17c5a",
+                      "surface-variant": "#e4e1ea",
+                      "on-primary": "#ffffff",
+                      "surface-dim": "#dbd9e1",
+                      "inverse-on-surface": "#f2eff8",
+                      "secondary-container": "#0f6df3",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed": "#d9e2ff",
+                      "surface-container-highest": "#e4e1ea",
+                      "success-emerald": "#00C853",
+                      "on-secondary": "#ffffff",
+                      "inverse-surface": "#303036",
+                      "on-tertiary-fixed-variant": "#7b2e12",
+                      "tertiary": "#380b00",
+                      "primary": "#000666",
+                      "primary-fixed-dim": "#bdc2ff",
+                      "on-primary-fixed": "#000767",
+                      "on-primary-fixed-variant": "#343d96",
+                      "outline-variant": "#c6c5d4",
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface-variant": "#454652",
+                      "primary-fixed": "#e0e0ff",
+                      "surface": "#fbf8ff",
+                      "surface-bright": "#fbf8ff",
+                      "surface-container": "#efecf5",
+                      "error": "#ba1a1a",
+                      "background": "#fbf8ff",
+                      "secondary": "#0056c5",
+                      "on-primary-container": "#8690ee",
+                      "error-container": "#ffdad6",
+                      "surface-tint": "#4c56af",
+                      "tertiary-fixed-dim": "#ffb59d",
+                      "warning-amber": "#FFB300",
+                      "primary-container": "#1a237e",
+                      "outline": "#767683",
+                      "on-secondary-fixed-variant": "#00429b",
+                      "on-tertiary-fixed": "#390c00",
+                      "text-primary": "#1C1C1E",
+                      "soft-cyan": "#00B0FF",
+                      "on-secondary-container": "#fefcff",
+                      "error-coral": "#FF5252"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "1.25rem",
+                      "gutter-md": "1rem",
+                      "stack-gap": "0.75rem",
+                      "section-padding": "1.5rem"
+              },
+              "fontFamily": {
+                      "body-md": ["Plus Jakarta Sans"],
+                      "label-sm": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "subheading": ["Plus Jakarta Sans"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "subheading": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-main text-on-surface antialiased pb-24">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 bg-surface/80 backdrop-blur-md px-margin-mobile py-4 flex justify-between items-center shadow-sm">
+<div class="flex items-center gap-3">
+<h1 class="font-headline-md text-headline-md text-primary font-bold">My Orders</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+</header>
+<!-- Filter Chips -->
+<nav class="flex overflow-x-auto no-scrollbar px-margin-mobile py-4 gap-3">
+<button class="shrink-0 px-5 py-2 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm shadow-sm active:scale-95 transition-all">All</button>
+<button class="shrink-0 px-5 py-2 rounded-full bg-surface text-on-surface-variant font-label-sm text-label-sm border border-outline-variant hover:bg-surface-container-low transition-all">Pending</button>
+<button class="shrink-0 px-5 py-2 rounded-full bg-surface text-on-surface-variant font-label-sm text-label-sm border border-outline-variant hover:bg-surface-container-low transition-all">In Progress</button>
+<button class="shrink-0 px-5 py-2 rounded-full bg-surface text-on-surface-variant font-label-sm text-label-sm border border-outline-variant hover:bg-surface-container-low transition-all">Review</button>
+<button class="shrink-0 px-5 py-2 rounded-full bg-surface text-on-surface-variant font-label-sm text-label-sm border border-outline-variant hover:bg-surface-container-low transition-all">Done</button>
+<button class="shrink-0 px-5 py-2 rounded-full bg-surface text-on-surface-variant font-label-sm text-label-sm border border-outline-variant hover:bg-surface-container-low transition-all">Rejected</button>
+</nav>
+<!-- Order List -->
+<main class="px-margin-mobile flex flex-col gap-stack-gap">
+<!-- Card 1: In Progress -->
+<div class="bg-white rounded-xl p-4 shadow-[0_4px_12px_rgba(26,35,126,0.06)] active:scale-[0.98] transition-transform duration-200 cursor-pointer group">
+<div class="flex items-start gap-3">
+<div class="w-12 h-12 rounded-xl bg-secondary-container/10 flex items-center justify-center shrink-0">
+<img alt="App Icon" class="w-8 h-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMwk9G-YvQaSC8qBmou0bsfLLXkAtrYaVvS8KxJcMOQwQzUGGfpopNO1fdmAVVt5Tnjl3jGy_d-c8S4SMPmGtSKzbtiq3QlRs3SIQgb07SSW5mktEznBkIA1u9P9Wkj8CyjQCkGXr0z5IsHm_whjyOpRpC-qnOtlx7hXNmjNeklZhyjMmIbm-DpMDIO7UXc3g-iq6glchioUc3mOFUWSyYvWYuZJSrN5mYhSveG0MNHC_tqm8OtqEud49kTvUT47Gw7LghskvKOH4"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-1">
+<h3 class="font-subheading text-subheading text-text-primary truncate font-bold">FinTech Dashboard Pro</h3>
+<span class="material-symbols-outlined text-text-secondary group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+<div class="flex items-center gap-2 mb-3">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-[10px] uppercase tracking-wider font-bold">In Progress</span>
+</div>
+<!-- Progress Section -->
+<div class="mb-4">
+<div class="flex justify-between items-center mb-1.5">
+<span class="text-text-secondary text-[11px] font-medium">Design Milestone</span>
+<span class="text-primary font-bold text-[11px]">65%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-secondary rounded-full" style="width: 65%"></div>
+</div>
+</div>
+<!-- Details Row -->
+<div class="flex items-center justify-between border-t border-outline-variant pt-3">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-text-secondary text-[18px]">calendar_today</span>
+<span class="text-text-secondary font-label-sm text-label-sm">Oct 24, 2023</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-soft-cyan text-[18px]">payments</span>
+<span class="text-text-primary font-bold font-label-sm text-label-sm">$12,400</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Review -->
+<div class="bg-white rounded-xl p-4 shadow-[0_4px_12px_rgba(26,35,126,0.06)] active:scale-[0.98] transition-transform duration-200 cursor-pointer group">
+<div class="flex items-start gap-3">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed/20 flex items-center justify-center shrink-0">
+<img alt="App Icon" class="w-8 h-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTKv0pzuEZtvVm4sjl9sqHGQiIKyipNZLA_qKZc0taMCaYA1ffee_ohnC-uGQUN-qGfqQ__erWyaM5jAF6Vh2RmIStrEEudNHMiLqqc1qv7AWLbmbAieSEdT11EW6OSkE7RjpA5elj0cw3lgMumRJDO-4HZUbbFDmrC3cW2bJCFIRP4xLodPe7n7tHoyeCh_l_Yaq8-7zuOLDv59-Gawfn1m-KnwQYcbYkVOi2yrH7Y9EYDT-U0O5S2FR0i7gqV5cj9A3dDQsNMYA"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-1">
+<h3 class="font-subheading text-subheading text-text-primary truncate font-bold">Security Audit System</h3>
+<span class="material-symbols-outlined text-text-secondary group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+<div class="flex items-center gap-2 mb-3">
+<span class="px-2 py-0.5 rounded-full bg-warning-amber/20 text-warning-amber font-label-sm text-[10px] uppercase tracking-wider font-bold">Review</span>
+</div>
+<div class="mb-4">
+<div class="flex justify-between items-center mb-1.5">
+<span class="text-text-secondary text-[11px] font-medium">Testing Phase</span>
+<span class="text-primary font-bold text-[11px]">90%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-warning-amber to-secondary rounded-full" style="width: 90%"></div>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant pt-3">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-text-secondary text-[18px]">calendar_today</span>
+<span class="text-text-secondary font-label-sm text-label-sm">Sep 30, 2023</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-soft-cyan text-[18px]">payments</span>
+<span class="text-text-primary font-bold font-label-sm text-label-sm">$8,250</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3: Pending -->
+<div class="bg-white rounded-xl p-4 shadow-[0_4px_12px_rgba(26,35,126,0.06)] active:scale-[0.98] transition-transform duration-200 cursor-pointer group">
+<div class="flex items-start gap-3">
+<div class="w-12 h-12 rounded-xl bg-surface-variant/40 flex items-center justify-center shrink-0">
+<img alt="App Icon" class="w-8 h-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9n82CIvpGulva_7h2erBJ1bej1kif6jt8FFCfQrttKJ9uiA5Or2xpZ5de0hds85YFBnpd5SsjPLFxkIpTeYKEVFcAbZYR5veNq7jOz4xGedJrzxGkD0w7dMTsaUFN-RhLEDJ57E1OpSh0_e9_-AW5U5_WJAfI3o3fYAnCsTUSNfLtswFsvTytMaufJkJ36zP-JDz-A2dHXvpNvNxKwxN5uLvYuCwuD-rEtuTKes7TbrLoF2N-7oLCQQYqZi66kOeIiFIwVwBQcXk"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-1">
+<h3 class="font-subheading text-subheading text-text-primary truncate font-bold">E-Commerce Mobile App</h3>
+<span class="material-symbols-outlined text-text-secondary group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+<div class="flex items-center gap-2 mb-3">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-[10px] uppercase tracking-wider font-bold">Pending</span>
+</div>
+<div class="mb-4 opacity-40">
+<div class="flex justify-between items-center mb-1.5">
+<span class="text-text-secondary text-[11px] font-medium">Awaiting Kickoff</span>
+<span class="text-primary font-bold text-[11px]">0%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-outline-variant rounded-full" style="width: 5%"></div>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant pt-3">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-text-secondary text-[18px]">calendar_today</span>
+<span class="text-text-secondary font-label-sm text-label-sm">TBD</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-soft-cyan text-[18px]">payments</span>
+<span class="text-text-primary font-bold font-label-sm text-label-sm">$18,000</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 4: Done -->
+<div class="bg-white rounded-xl p-4 shadow-[0_4px_12px_rgba(26,35,126,0.06)] active:scale-[0.98] transition-transform duration-200 cursor-pointer group">
+<div class="flex items-start gap-3">
+<div class="w-12 h-12 rounded-xl bg-success-emerald/10 flex items-center justify-center shrink-0">
+<img alt="App Icon" class="w-8 h-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJZKa3WGo65Z0Lcbyffoi-P-oJcxFFYAyxSsw58rzFCrI90SANz0G0Ya1SubZxokvNwQFX2b_LoLfE5ieCHfCer9l_TLd9_Cq03zyNwqDySSc4qcz0uCNynjoCaZskS-snKFelrlQYGLkoRf0R8XwWCV68KRyJIpoFLinxG2eQCts6xcrW9n5awK2NcU6QrksRLUe-oGGzlXU4qQUUszHjeSmf2qIItC8rbLoNae1SNPUfa9Zpg1nVbSsDLQkQ3pltTTRbxgJsooE"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-1">
+<h3 class="font-subheading text-subheading text-text-primary truncate font-bold">HealthTrack API Integration</h3>
+<span class="material-symbols-outlined text-text-secondary group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+<div class="flex items-center gap-2 mb-3">
+<span class="px-2 py-0.5 rounded-full bg-success-emerald/20 text-success-emerald font-label-sm text-[10px] uppercase tracking-wider font-bold">Done</span>
+</div>
+<div class="mb-4">
+<div class="flex justify-between items-center mb-1.5">
+<span class="text-text-secondary text-[11px] font-medium">Completed</span>
+<span class="text-success-emerald font-bold text-[11px]">100%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-success-emerald rounded-full" style="width: 100%"></div>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant pt-3">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-text-secondary text-[18px]">calendar_today</span>
+<span class="text-text-secondary font-label-sm text-label-sm">Aug 12, 2023</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-soft-cyan text-[18px]">payments</span>
+<span class="text-text-primary font-bold font-label-sm text-label-sm">$4,200</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB: Floating Action Button -->
+<button class="fixed bottom-24 right-6 flex items-center gap-2 pl-4 pr-6 py-3.5 rounded-full bg-gradient-to-br from-secondary-container to-primary text-white shadow-[0_8px_24px_rgba(15,109,243,0.3)] hover:shadow-[0_12px_32px_rgba(15,109,243,0.4)] active:scale-95 transition-all duration-200 z-[70]">
+<span class="material-symbols-outlined font-bold">add</span>
+<span class="font-subheading text-body-md font-bold">New Order</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<footer class="fixed bottom-0 left-0 w-full z-50 bg-surface flex justify-around items-center px-4 pb-4 pt-2 shadow-[0_-4px_12px_rgba(26,35,126,0.08)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-text-secondary hover:text-primary transition-all duration-150 active:scale-90" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 transition-all duration-150 active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="font-label-sm text-label-sm mt-1">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-text-secondary hover:text-primary transition-all duration-150 active:scale-90" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-sm text-label-sm mt-1">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-text-secondary hover:text-primary transition-all duration-150 active:scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</footer>
+<!-- Isometric Background Illustration Micro-interaction (Visual Flair) -->
+<div class="fixed top-20 -right-20 opacity-20 pointer-events-none -z-10 animate-pulse">
+<svg fill="none" height="300" viewbox="0 0 200 200" width="300" xmlns="http://www.w3.org/2000/svg">
+<path d="M100 20L180 60V140L100 180L20 140V60L100 20Z" stroke="#1a237e" stroke-width="0.5"></path>
+<path d="M100 20V180" stroke="#1a237e" stroke-width="0.5"></path>
+<path d="M180 60L20 140" stroke="#1a237e" stroke-width="0.5"></path>
+<path d="M20 60L180 140" stroke="#1a237e" stroke-width="0.5"></path>
+</svg>
+</div>
+<script>
+        // Simple micro-interaction for chips
+        const chips = document.querySelectorAll('nav button');
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => {
+                    c.classList.remove('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+                    c.classList.add('bg-surface', 'text-on-surface-variant', 'border', 'border-outline-variant');
+                });
+                chip.classList.add('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+                chip.classList.remove('bg-surface', 'text-on-surface-variant', 'border', 'border-outline-variant');
+            });
+        });
+
+        // Scroll shadow logic
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>

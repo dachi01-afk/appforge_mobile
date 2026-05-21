@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AppForge Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "text-secondary": "#8E8E93",
+                        "inverse-primary": "#bdc2ff",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f5f2fb",
+                        "on-background": "#1b1b21",
+                        "surface-container-high": "#eae7ef",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#1b1b21",
+                        "secondary-fixed-dim": "#b0c6ff",
+                        "tertiary-fixed": "#ffdbd0",
+                        "background-main": "#F5F7FA",
+                        "tertiary-container": "#5c1800",
+                        "on-secondary-fixed": "#001945",
+                        "on-tertiary-container": "#e17c5a",
+                        "surface-variant": "#e4e1ea",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#dbd9e1",
+                        "inverse-on-surface": "#f2eff8",
+                        "secondary-container": "#0f6df3",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#d9e2ff",
+                        "surface-container-highest": "#e4e1ea",
+                        "success-emerald": "#00C853",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#303036",
+                        "on-tertiary-fixed-variant": "#7b2e12",
+                        "tertiary": "#380b00",
+                        "primary": "#000666",
+                        "primary-fixed-dim": "#bdc2ff",
+                        "on-primary-fixed": "#000767",
+                        "on-primary-fixed-variant": "#343d96",
+                        "outline-variant": "#c6c5d4",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#454652",
+                        "primary-fixed": "#e0e0ff",
+                        "surface": "#fbf8ff",
+                        "surface-bright": "#fbf8ff",
+                        "surface-container": "#efecf5",
+                        "error": "#ba1a1a",
+                        "background": "#fbf8ff",
+                        "secondary": "#0056c5",
+                        "on-primary-container": "#8690ee",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#4c56af",
+                        "tertiary-fixed-dim": "#ffb59d",
+                        "warning-amber": "#FFB300",
+                        "primary-container": "#1a237e",
+                        "outline": "#767683",
+                        "on-secondary-fixed-variant": "#00429b",
+                        "on-tertiary-fixed": "#390c00",
+                        "text-primary": "#1C1C1E",
+                        "soft-cyan": "#00B0FF",
+                        "on-secondary-container": "#fefcff",
+                        "error-coral": "#FF5252"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "1.25rem",
+                        "gutter-md": "1rem",
+                        "stack-gap": "0.75rem",
+                        "section-padding": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "subheading": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "subheading": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-main font-body-md text-on-surface min-h-screen pb-24">
+<!-- Top App Bar -->
+<header class="bg-surface sticky top-0 z-50 flex justify-between items-center w-full px-margin-mobile py-4 shadow-sm">
+<div class="flex flex-col">
+<span class="text-text-secondary font-label-sm text-label-sm">Good morning, 👋</span>
+<span class="text-on-background font-headline-md text-headline-md font-bold">Jimi</span>
+</div>
+<div class="relative active:scale-95 transition-transform duration-200 cursor-pointer p-2 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+<div class="absolute top-2.5 right-2.5 w-2 h-2 bg-error-coral rounded-full border-2 border-surface"></div>
+</div>
+</header>
+<main class="px-margin-mobile pt-4 space-y-6">
+<!-- Hero Banner Card -->
+<section class="relative overflow-hidden rounded-[20px] bg-gradient-to-br from-primary to-secondary p-6 shadow-lg">
+<div class="relative z-10 flex items-center justify-between">
+<div class="w-1/2 space-y-4">
+<h2 class="text-white font-headline-lg-mobile text-headline-lg-mobile leading-tight">Got a new app idea?</h2>
+<button class="bg-white/10 border-2 border-white text-white font-subheading text-subheading px-6 py-2 rounded-full active:scale-95 transition-transform">
+                        Order Now
+                    </button>
+</div>
+<div class="w-[120px] h-[120px]">
+<img alt="Dev illustration" class="w-full h-full object-contain" data-alt="A premium 2.5D isometric digital illustration of a software developer working on a futuristic interface. The character is styled with sleek modern lines and vibrant indigo and cyan accents that match the AppForge brand palette. The lighting is soft and professional, emphasizing a clean corporate modern aesthetic with technical precision. The background is minimalist to keep focus on the craftsmanship of the developer character." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOy9N6jZWXbPuR1r5_p5cQtiLPd8h8Z5YRAXSRCyb7DRG9mAhIXXh4H8-Y8lCiaLTNzINnaGIbESn3Z6xaVFH9CJjn3S6-62BQ5MNfuUNQVdc9zRGHR3f2VTtgU_M9rYuJuOB6bATZEMN_Q3N47EOH2zvD7QHg_syysG6feC3FrMFQtGVLFdy9EB9QGSMh7HTfcLv3QyjswrJKqju5HTJNFiD7dRODbwEJUMwxu4FNrQ-IoZooo8yODqVsYpLgeu5XVTavF-NdYJU"/>
+</div>
+</div>
+<!-- Decorative circle -->
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+</section>
+<!-- Quick Action Grid -->
+<section class="bg-white rounded-xl shadow-[0_4px_12px_rgba(26,35,126,0.06)] p-5 grid grid-cols-4 gap-2">
+<div class="flex flex-col items-center space-y-2 cursor-pointer group">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center group-active:scale-90 transition-all">
+<span class="material-symbols-outlined text-secondary" data-icon="add_circle">add_circle</span>
+</div>
+<span class="font-label-sm text-[11px] text-on-surface-variant">New Order</span>
+</div>
+<div class="flex flex-col items-center space-y-2 cursor-pointer group">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-active:scale-90 transition-all">
+<span class="material-symbols-outlined text-primary" data-icon="assignment">assignment</span>
+</div>
+<span class="font-label-sm text-[11px] text-on-surface-variant">My Orders</span>
+</div>
+<div class="flex flex-col items-center space-y-2 cursor-pointer group">
+<div class="w-12 h-12 rounded-xl bg-soft-cyan/10 flex items-center justify-center group-active:scale-90 transition-all">
+<span class="material-symbols-outlined text-soft-cyan" data-icon="forum">forum</span>
+</div>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Messages</span>
+</div>
+<div class="flex flex-col items-center space-y-2 cursor-pointer group">
+<div class="w-12 h-12 rounded-xl bg-warning-amber/10 flex items-center justify-center group-active:scale-90 transition-all">
+<span class="material-symbols-outlined text-warning-amber" data-icon="campaign">campaign</span>
+</div>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Alerts</span>
+</div>
+</section>
+<!-- Active Orders Section -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h3 class="font-subheading text-subheading text-text-primary">Active Orders</h3>
+<a class="font-label-sm text-label-sm text-secondary flex items-center gap-1 hover:underline" href="#">
+                    See All <span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+<!-- Horizontal Scrollable List -->
+<div class="flex overflow-x-auto no-scrollbar -mx-margin-mobile px-margin-mobile space-x-4 pb-4">
+<!-- Card 1 -->
+<div class="min-w-[280px] bg-white rounded-xl p-4 shadow-[0_4px_12px_rgba(26,35,126,0.06)] border border-surface-variant flex flex-col space-y-3">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-subheading text-body-md font-semibold text-primary">E-Commerce App</h4>
+<p class="text-text-secondary text-[12px]">ID: #AF-8821</p>
+</div>
+<span class="px-3 py-1 bg-success-emerald/10 text-success-emerald text-[10px] font-bold rounded-full uppercase tracking-wider">In Progress</span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[11px] font-medium">
+<span class="text-on-surface-variant">Architecture Phase</span>
+<span class="text-primary">65%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container w-[65%] rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-2 border-t border-surface-container">
+<div class="w-6 h-6 rounded-full bg-surface-container-high border-2 border-white overflow-hidden">
+<img alt="team member" data-alt="A close-up portrait of a professional software architect with a friendly expression. The lighting is bright and clean, fitting a modern light-mode UI aesthetic. The background is a soft-focus office environment with hints of indigo and white to maintain corporate brand consistency. The mood is professional, confident, and innovative." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJSA3cBSSmyv9pjwulYRQ3EMpF2Kgka4I43H3ZRtgO9qwbJTXMTkHtlcytLSqir-cNwc1ZvfSbx9RnFuik1H8ZoeWO8Bq4dzusoFmx64pHAH7kQpe49wLK__yJt22t4n6jvShF4AgIHWR0w3GcxC_BW9tkVVXaVoCGZTotYairCZOXFkfqfU-g777K0OjjCZItGF22WYuDo7UF5qvilVlO4Q5JWG_OlnXlD2-iZJdgMNrgLZ5hUZF6xxngg5dsdnkaYuHCieGwsMI"/>
+</div>
+<span class="text-[11px] text-text-secondary">Assigned to: Marcus D.</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="min-w-[280px] bg-white rounded-xl p-4 shadow-[0_4px_12px_rgba(26,35,126,0.06)] border border-surface-variant flex flex-col space-y-3">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-subheading text-body-md font-semibold text-primary">Fintech Dashboard</h4>
+<p class="text-text-secondary text-[12px]">ID: #AF-9012</p>
+</div>
+<span class="px-3 py-1 bg-warning-amber/10 text-warning-amber text-[10px] font-bold rounded-full uppercase tracking-wider">Review</span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[11px] font-medium">
+<span class="text-on-surface-variant">UI/UX Design</span>
+<span class="text-primary">90%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-warning-amber w-[90%] rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-2 border-t border-surface-container">
+<div class="w-6 h-6 rounded-full bg-surface-container-high border-2 border-white overflow-hidden">
+<img alt="team member" data-alt="A clean, high-resolution portrait of a senior UI designer. The person has a warm, professional appearance. The lighting is soft and studio-quality, ensuring the image integrates perfectly with a premium light-themed digital dashboard. The color palette includes soft grays and white, subtly reflecting the AppForge design system's professional clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDu64u0lcwCAM6LnAid4aJeY5sM3ZTgfhSmzSprDoFHgcj-CCOjFL6A1pQ_-mVNDxb7rR5RYuQnb3g3DY28VVwHV_KHlbrachire4O6Uh-LvvLOa5CubL5th_XeihRyve7UFtrGGczYnESsubs9lyH-1KOtNEHDXiF22Wf_qjDIVwk1LElO94U2d1c9WZJBYnkk8geWt1mckIVNs9iTocgPeHQ7U-rTutVz0TLKZEmLUcWM_xMnsnL1j2icMbP77XP3-7xRpIB4C3c"/>
+</div>
+<span class="text-[11px] text-text-secondary">Assigned to: Elena R.</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="grid grid-cols-2 gap-4">
+<div class="bg-primary-container text-on-secondary-container p-4 rounded-xl flex flex-col justify-between h-32 relative overflow-hidden">
+<div class="z-10">
+<span class="text-[12px] opacity-80">Total Spent</span>
+<h4 class="text-xl font-bold">$12,450</h4>
+</div>
+<div class="z-10 flex items-center text-[10px] bg-white/10 w-fit px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[12px]" data-icon="trending_up">trending_up</span>
+                    +12% this month
+                </div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-[80px] opacity-10" data-icon="payments">payments</span>
+</div>
+<div class="bg-white p-4 rounded-xl shadow-[0_4px_12px_rgba(26,35,126,0.06)] flex flex-col justify-between h-32 border border-surface-variant">
+<div>
+<span class="text-[12px] text-text-secondary">Messages</span>
+<h4 class="text-xl font-bold text-primary">24 New</h4>
+</div>
+<div class="flex -space-x-2">
+<div class="w-7 h-7 rounded-full border-2 border-white bg-surface-variant"></div>
+<div class="w-7 h-7 rounded-full border-2 border-white bg-surface-dim"></div>
+<div class="w-7 h-7 rounded-full border-2 border-white bg-outline flex items-center justify-center text-[8px] text-white font-bold">+22</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface rounded-t-xl shadow-[0_-4px_12px_rgba(26,35,126,0.08)] border-t border-outline-variant">
+<!-- Home Active -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined active-icon" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<!-- Orders -->
+<a class="flex flex-col items-center justify-center text-text-secondary hover:text-primary active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-label-sm text-label-sm">Orders</span>
+</a>
+<!-- Alerts -->
+<a class="flex flex-col items-center justify-center text-text-secondary hover:text-primary active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="font-label-sm text-label-sm">Alerts</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-text-secondary hover:text-primary active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for cards
+        document.querySelectorAll('section > div > div').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98)';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+
+        // Simple scroll parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroImage = document.querySelector('section img');
+            if(heroImage) {
+                heroImage.style.transform = `translateY(${scrolled * 0.1}px)`;
+            }
+        });
+    </script>
+</body></html>

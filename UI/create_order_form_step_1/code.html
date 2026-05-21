@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AppForge - Create New Order</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F5F7FA;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .gradient-button {
+            background: linear-gradient(135deg, #0056c5 0%, #1a237e 100%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "text-secondary": "#8E8E93",
+                        "inverse-primary": "#bdc2ff",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f5f2fb",
+                        "on-background": "#1b1b21",
+                        "surface-container-high": "#eae7ef",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#1b1b21",
+                        "secondary-fixed-dim": "#b0c6ff",
+                        "tertiary-fixed": "#ffdbd0",
+                        "background-main": "#F5F7FA",
+                        "tertiary-container": "#5c1800",
+                        "on-secondary-fixed": "#001945",
+                        "on-tertiary-container": "#e17c5a",
+                        "surface-variant": "#e4e1ea",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#dbd9e1",
+                        "inverse-on-surface": "#f2eff8",
+                        "secondary-container": "#0f6df3",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#d9e2ff",
+                        "surface-container-highest": "#e4e1ea",
+                        "success-emerald": "#00C853",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#303036",
+                        "on-tertiary-fixed-variant": "#7b2e12",
+                        "tertiary": "#380b00",
+                        "primary": "#000666",
+                        "primary-fixed-dim": "#bdc2ff",
+                        "on-primary-fixed": "#000767",
+                        "on-primary-fixed-variant": "#343d96",
+                        "outline-variant": "#c6c5d4",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#454652",
+                        "primary-fixed": "#e0e0ff",
+                        "surface": "#fbf8ff",
+                        "surface-bright": "#fbf8ff",
+                        "surface-container": "#efecf5",
+                        "error": "#ba1a1a",
+                        "background": "#fbf8ff",
+                        "secondary": "#0056c5",
+                        "on-primary-container": "#8690ee",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#4c56af",
+                        "tertiary-fixed-dim": "#ffb59d",
+                        "warning-amber": "#FFB300",
+                        "primary-container": "#1a237e",
+                        "outline": "#767683",
+                        "on-secondary-fixed-variant": "#00429b",
+                        "on-tertiary-fixed": "#390c00",
+                        "text-primary": "#1C1C1E",
+                        "soft-cyan": "#00B0FF",
+                        "on-secondary-container": "#fefcff",
+                        "error-coral": "#FF5252"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "subheading": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "subheading": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-main min-h-screen flex flex-col items-center">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-background shadow-sm dark:shadow-none fixed top-0 w-full z-50 flex justify-between items-center px-5 py-4">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-200 text-primary dark:text-inverse-primary">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">New Order</h1>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant font-semibold">
+            Step 1 of 3
+        </div>
+</header>
+<!-- Step Progress Bar -->
+<div class="w-full fixed top-[64px] z-40 bg-surface dark:bg-background">
+<div class="h-1 bg-surface-container-high dark:bg-surface-container-highest w-full overflow-hidden">
+<div class="h-full bg-secondary-container transition-all duration-700 ease-out" id="progress-bar" style="width: 33.33%;"></div>
+</div>
+</div>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-2xl px-5 pt-28 pb-32 flex flex-col gap-8">
+<!-- Header Section -->
+<section class="animate-in fade-in slide-in-from-bottom-4 duration-500">
+<h2 class="font-headline-md text-headline-md font-bold text-text-primary mb-1">Project Basics 📋</h2>
+<p class="font-body-md text-body-md text-text-secondary">Tell us about your app idea</p>
+</section>
+<!-- Form Section -->
+<form class="flex flex-col gap-6">
+<!-- App Title -->
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-text-primary font-semibold ml-1" for="app-title">Project / App Title</label>
+<input class="w-full px-4 py-3 rounded-xl border border-outline-variant bg-surface focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all outline-none font-body-md text-body-md" id="app-title" placeholder="e.g. FitFlow Dashboard" required="" type="text"/>
+</div>
+<!-- App Description -->
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-text-primary font-semibold ml-1" for="app-desc">App Description</label>
+<textarea class="w-full px-4 py-3 rounded-xl border border-outline-variant bg-surface focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all outline-none font-body-md text-body-md resize-none" id="app-desc" placeholder="Describe the core features and the problem your app solves..." required="" rows="4"></textarea>
+</div>
+<!-- App Type Selection -->
+<div class="flex flex-col gap-4">
+<label class="font-label-sm text-label-sm text-text-primary font-semibold ml-1">App Type</label>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+<button class="group flex flex-col items-center justify-center p-4 bg-surface border border-outline-variant rounded-xl hover:bg-surface-container-low active:scale-95 transition-all" onclick="toggleSelection(this, 'app-type')" type="button">
+<div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center text-primary mb-2 group-[.selected]:bg-primary group-[.selected]:text-on-primary">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+</div>
+<span class="font-label-sm text-label-sm font-semibold">Web App</span>
+</button>
+<button class="group flex flex-col items-center justify-center p-4 bg-surface border border-outline-variant rounded-xl hover:bg-surface-container-low active:scale-95 transition-all" onclick="toggleSelection(this, 'app-type')" type="button">
+<div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center text-primary mb-2 group-[.selected]:bg-primary group-[.selected]:text-on-primary">
+<span class="material-symbols-outlined" data-icon="smartphone">smartphone</span>
+</div>
+<span class="font-label-sm text-label-sm font-semibold">Mobile App</span>
+</button>
+<button class="group flex flex-col items-center justify-center p-4 bg-surface border border-outline-variant rounded-xl hover:bg-surface-container-low active:scale-95 transition-all col-span-2 sm:col-span-1" onclick="toggleSelection(this, 'app-type')" type="button">
+<div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center text-primary mb-2 group-[.selected]:bg-primary group-[.selected]:text-on-primary">
+<span class="material-symbols-outlined" data-icon="devices">devices</span>
+</div>
+<span class="font-label-sm text-label-sm font-semibold">Both</span>
+</button>
+</div>
+</div>
+<!-- Target Platform Multi-select -->
+<div class="flex flex-col gap-3">
+<label class="font-label-sm text-label-sm text-text-primary font-semibold ml-1">Target Platform</label>
+<div class="flex flex-wrap gap-2">
+<div class="cursor-pointer px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest font-label-sm text-label-sm font-semibold transition-all select-none" onclick="this.classList.toggle('bg-primary'); this.classList.toggle('text-on-primary'); this.classList.toggle('border-transparent');">
+                        Android
+                    </div>
+<div class="cursor-pointer px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest font-label-sm text-label-sm font-semibold transition-all select-none" onclick="this.classList.toggle('bg-primary'); this.classList.toggle('text-on-primary'); this.classList.toggle('border-transparent');">
+                        iOS
+                    </div>
+<div class="cursor-pointer px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest font-label-sm text-label-sm font-semibold transition-all select-none" onclick="this.classList.toggle('bg-primary'); this.classList.toggle('text-on-primary'); this.classList.toggle('border-transparent');">
+                        Web Browser
+                    </div>
+</div>
+</div>
+<!-- Visual Decoration (Isometric Tech Art) -->
+<div class="mt-4 p-6 glass-card rounded-2xl flex items-center gap-6 overflow-hidden relative">
+<div class="flex-1 z-10">
+<p class="font-subheading text-subheading text-primary font-bold mb-1">Precision Engineering</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Your ideas are carefully mapped into scalable software architectures by our elite developers.</p>
+</div>
+<div class="w-24 h-24 relative flex-shrink-0">
+<img alt="Isometric Tech Illustration" class="w-full h-full object-cover rounded-lg" data-alt="A premium 2.5D isometric illustration of a sleek smartphone floating above a glowing circuit board layout. The aesthetic is modern and corporate with a clean white background, utilizing a sophisticated color palette of deep indigo, vibrant cobalt blue, and subtle soft cyan accents. The scene is illuminated by crisp, studio-quality lighting that highlights the precision engineering and high-tech craftsmanship of the digital elements." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_I-DJkY5zu8lEPuhXZAakvhIKq293f4OZESNQdB6nQXqhz_L9fEtLD4ExpFW14-0WxpKf2uFki12TGByWOUewHl0nlRPcBcsbvbUPVPTXjhgkyGqhbASjrtP2WdlNQr0vGaOfZnE7MYx8FkrQR7VaVonoXwA9GM9ee-WOMPSQ7yeSFiQxs_i4UJvBdg81H79TpXMPOnDpFO7UBh25SSc03YPcP_GCPH86ATZjNP2isHofQnKyOm7UojjVBZ3g-Zan68q6QzLPT7Q"/>
+</div>
+<div class="absolute -right-4 -bottom-4 w-32 h-32 bg-secondary/5 rounded-full blur-3xl"></div>
+</div>
+</form>
+</main>
+<!-- Bottom Sticky Navigation Area -->
+<footer class="fixed bottom-0 left-0 w-full z-50 bg-surface/80 backdrop-blur-md px-5 py-6 flex flex-col items-center">
+<div class="w-full max-w-2xl">
+<button class="gradient-button w-full py-4 rounded-full text-on-primary font-subheading text-subheading font-bold shadow-lg shadow-primary/20 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2">
+                Next Step
+                <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</footer>
+<script>
+        function toggleSelection(element, group) {
+            // If it's a single select group like 'App Type'
+            const buttons = element.parentElement.querySelectorAll('button');
+            buttons.forEach(btn => btn.classList.remove('selected', 'border-primary', 'bg-secondary-fixed'));
+            
+            element.classList.add('selected', 'border-primary', 'bg-secondary-fixed');
+            
+            // Interaction effect
+            element.classList.add('scale-95');
+            setTimeout(() => element.classList.remove('scale-95'), 150);
+        }
+
+        // Initialize progress bar animation
+        window.addEventListener('DOMContentLoaded', () => {
+            const bar = document.getElementById('progress-bar');
+            bar.style.width = '0%';
+            setTimeout(() => {
+                bar.style.width = '33.33%';
+            }, 300);
+        });
+    </script>
+</body></html>
